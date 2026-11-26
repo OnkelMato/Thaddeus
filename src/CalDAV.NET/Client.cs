@@ -17,7 +17,7 @@ namespace CalDAV.NET
         public string Password { get; }
         public Uri Uri { get; }
 
-        private static readonly CalDAVClient _client = new CalDAVClient();
+        private readonly CalDAVClient _client = new CalDAVClient();
 
         public Client(Uri uri, string username, string password)
         {

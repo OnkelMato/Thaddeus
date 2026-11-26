@@ -17,7 +17,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CalDAV.NET\CalDAV.NET.csproj" />
+    <ProjectReference Include="..\Thaddeus.Application\Thaddeus.Application.csproj" />
+    <ProjectReference Include="..\Thaddeus.Infrastructure\Thaddeus.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

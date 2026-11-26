@@ -13,6 +13,10 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["OnkelMato.Thaddeus.Telegram/OnkelMato.Thaddeus.Telegram.csproj", "OnkelMato.Thaddeus.Telegram/"]
+COPY ["Thaddeus.Domain/Thaddeus.Domain.csproj", "Thaddeus.Domain/"]
+COPY ["Thaddeus.Application/Thaddeus.Application.csproj", "Thaddeus.Application/"]
+COPY ["Thaddeus.Infrastructure/Thaddeus.Infrastructure.csproj", "Thaddeus.Infrastructure/"]
+COPY ["CalDAV.NET/CalDAV.NET.csproj", "CalDAV.NET/"]
 RUN dotnet restore "./OnkelMato.Thaddeus.Telegram/OnkelMato.Thaddeus.Telegram.csproj"
 COPY . .
 WORKDIR "/src/OnkelMato.Thaddeus.Telegram"

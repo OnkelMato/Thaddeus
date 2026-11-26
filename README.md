@@ -12,3 +12,5 @@ Send one of these messages to the bot:
 - `Wann ist <Suchbegriff>` — find upcoming appointments whose title contains the search term, for example `Wann ist Zahnarzt`.
 
 Dates can use `d.M.yyyy`, `d.M` or `d.` formats, or the shortcuts `gestern`, `heute` and `morgen`. Timed appointments can include optional duration and travel time, such as `Termin 15.8.2024 14:30 Team Meeting. Dauer 1h. Fahrt 30min`.
+
+See [SwDesign.md](SwDesign.md) for the architecture, dependency rules, request flows, and design decisions.

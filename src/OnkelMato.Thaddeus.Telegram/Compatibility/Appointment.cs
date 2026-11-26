@@ -1,5 +1,6 @@
 namespace OnkelMato.Thaddeus.Telegram;
 
+/// <summary>Legacy appointment DTO retained for compatibility with older callers.</summary>
 public class Appointment
 {
     public DateTime Start { get; set; }

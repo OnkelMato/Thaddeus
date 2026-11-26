@@ -5,6 +5,7 @@ using Telegram.Bot.Types.Enums;
 
 namespace OnkelMato.Thaddeus.Telegram;
 
+/// <summary>Legacy request converter retained for compatibility; runtime command handling uses the Application parser.</summary>
 public class BotMessageToRequestConverter : IBotMessageToRequestConverter
 {
     public RequestBase Convert(Message message, UpdateType type)

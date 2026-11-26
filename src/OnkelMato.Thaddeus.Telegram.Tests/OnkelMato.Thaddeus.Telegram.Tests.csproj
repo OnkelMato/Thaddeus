@@ -26,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\src\OnkelMato.Thaddeus.Telegram\OnkelMato.Thaddeus.Telegram.csproj" />
+    <ProjectReference Include="..\OnkelMato.Thaddeus.Telegram\OnkelMato.Thaddeus.Telegram.csproj" />
   </ItemGroup>
 
 </Project>

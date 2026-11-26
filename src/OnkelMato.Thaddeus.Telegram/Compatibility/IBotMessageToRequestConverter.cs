@@ -4,7 +4,7 @@ using Telegram.Bot.Types.Enums;
 
 namespace OnkelMato.Thaddeus.Telegram;
 
-internal interface IBotMessageToRequestConverter
+public interface IBotMessageToRequestConverter
 {
     RequestBase Convert(Message message, UpdateType type);
 }
