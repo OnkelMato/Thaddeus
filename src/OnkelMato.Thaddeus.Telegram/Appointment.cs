@@ -13,4 +13,5 @@ public class Appointment
     public string Calendar { get; set; } = null!;
 
     public TimeSpan Drive { get; set; } = TimeSpan.Zero;
+    public bool AllDay { get; internal set; }
 }

@@ -1,17 +1,16 @@
 
 using CalDAV.NET;
 using Ical.Net;
+using Microsoft.AspNetCore.Mvc;
 using OnkelMato.Thaddeus.Telegram.BackgroundServices;
 using OnkelMato.Thaddeus.Telegram.Config;
 using OnkelMato.Thaddeus.Telegram.PublishSubscribe;
 
-namespace OnkelMato.Thaddeus.Telegram;
+[assembly: ApiController]
 
+namespace OnkelMato.Thaddeus.Telegram;
 public class Program
 {
-    public static Client Client;
-    public static string CalendarId = "a5cf09b9-c993-82c8-7e50-5af5b831b588";
-
     public static void Main(string[] args)
     {
 
@@ -22,6 +21,8 @@ public class Program
         builder.Services.AddControllers();
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddSwaggerGen();
 
         builder.Services.AddSingleton<IHostedService, BotBackgroundService>();
         builder.Services.AddSingleton<IHostedService, RadicaleAdapterService>();
@@ -39,12 +40,15 @@ public class Program
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
+            app.UseSwagger();
+            app.UseSwaggerUI();
         }
 
         app.UseHttpsRedirection();
 
         app.UseAuthorization();
 
+        app.MapSwagger();
 
         app.MapControllers();
 

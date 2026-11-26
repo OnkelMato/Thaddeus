@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using OnkelMato.Thaddeus.Telegram.Config;
 using OnkelMato.Thaddeus.Telegram.Requests;
+using System.Text;
 using Telegram.Bot.Types;
 
 namespace OnkelMato.Thaddeus.Telegram.Controllers
@@ -33,8 +34,26 @@ namespace OnkelMato.Thaddeus.Telegram.Controllers
             }
         }
 
-        [HttpGet(Name = "GetAppointments")]
-        public async Task<IEnumerable<Appointment>> Get([FromQuery]string pat)
+        [HttpGet(Name = "GetAppointmentsCsv")]
+        public async Task<FileResult> Download([FromQuery] string pat)
+        {
+            string fileName = "termine.csv";
+            byte[] fileBytes = await GetTermineCsv(pat) ;
+
+            return File(fileBytes, "text/csv", fileName); // this is the key!
+        }
+
+        private async Task<byte[]> GetTermineCsv(string pat)
+        {
+            var appointments = await Get(pat);
+            var header = "\"Betreff\",\"Beginnt am\",\"Beginnt um\",\"Endet am\",\"Endet um\",\"Ganztägiges Ereignis\"";
+            var result = header + "\n" + string.Join("\n", appointments.Select(appointment =>
+                $"\"{appointment.Title}\",\"{appointment.Start:yyyy-MM-dd}\",\"{appointment.Start:HH:mm}\",\"{appointment.End:yyyy-MM-dd}\",\"{appointment.End:HH:mm}\",\"{appointment.AllDay}\""));
+            return Encoding.UTF8.GetBytes(result);
+        }
+
+        //[HttpGet(Name = "GetAppointments")]
+        private async Task<IEnumerable<Appointment>> Get([FromQuery]string pat)
         {
             var user = _usersConfig.CurrentValue.FirstOrDefault(x => x.CalendarPAT == pat);
 
@@ -75,6 +94,7 @@ namespace OnkelMato.Thaddeus.Telegram.Controllers
                 Start = x.Event.Start,
                 End = x.Event.End,
                 Title = x.Event.Summary,
+                AllDay = x.Event.Start.Hour == 0 && x.Event.End.Hour == 24 && x.Event.Start.Minute == 0 && x.Event.End.Minute == 0,
                 Calendar = x.CalUid == calendarId ? "" : $"[{x.Calendar}] "
             }).OrderBy(x => x.Calendar).ThenBy(x => x.Start).ToArray();
 
